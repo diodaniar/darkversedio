@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dark Verse V4 By dio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at top,#3b0764 0%,#1e052e 45%,#0b0114 100%);
+  overflow:hidden;
+}
+
+/* CARD LOGIN */
+.card{
+  width:340px;
+  background:rgba(120,70,180,0.18);
+  backdrop-filter: blur(18px);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(168,85,247,0.35);
+  border:1px solid rgba(200,160,255,0.25);
+  z-index:2;
+}
+
+/* VIDEO HEADER */
+.video-box{
+  width:100%;
+  height:180px;
+  overflow:hidden;
+}
+
+.video-box video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* CONTENT LOGIN */
+.content{
+  padding:20px;
+  color:white;
+}
+
+.content h2{
+  text-align:center;
+  margin-bottom:15px;
+  color:#f3e8ff;
+  text-shadow:0 0 10px #a855f7;
+}
+
+.content input{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:12px;
+  background:rgba(45,10,90,0.85);
+  color:white;
+}
+
+.content button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#9333ea,#c084fc,#7c3aed);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.error{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+  color:#f87171;
+}
+
+/* ===== VIDEO MASUK 16:9 ===== */
+.enter-video{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+.enter-video video{
+  width:90%;
+  aspect-ratio:16/9; /* ini bikin proporsional 16:9 */
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 0 25px rgba(168,85,247,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN CARD -->
+<div class="card" id="loginCard">
+  <div class="video-box">
+    <!-- VIDEO HEADER -->
+    <video autoplay muted loop>
+      <source src="anime2.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="content">
+    <h2>Dark Verse V4 Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+    <div class="error" id="error">Username atau Password salah!</div>
+  </div>
+</div>
+
+<!-- VIDEO ANIMASI MASUK 16:9 -->
+<div class="enter-video" id="enterVideo">
+  <video id="enterVid" >
+    <source src="anime3.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+/* LOGIN SETTING */
+const USERNAME = "dio1005";
+const PASSWORD = "DEV";
+const REDIRECT_URL = "https://diodaniar.github.io/darkverse/darkverse.html";
+
+function login(){
+  const u = username.value;
+  const p = password.value;
+
+  if(u === USERNAME && p === PASSWORD){
+    error.style.display = "none";
+
+    // sembunyikan login
+    document.getElementById("loginCard").style.display = "none";
+
+    // tampilkan video masuk
+    const box = document.getElementById("enterVideo");
+    const vid = document.getElementById("enterVid");
+    box.style.display = "flex";
+    vid.play();
+
+    // setelah video selesai → redirect
+    vid.onended = () => {
+      window.location.href = REDIRECT_URL;
+    };
+
+  }else{
+    error.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
